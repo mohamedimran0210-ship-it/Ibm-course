@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI System Security</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="shield">◆</span> SECURE<span class="accent">AI</span></div>
+    <div class="online"><span></span> Security engine online</div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <p class="eyebrow">CYBERSECURITY MONITORING</p>
+      <h1>AI-Based System <span>Security</span></h1>
+      <p class="subtitle">Analyze suspicious activity and identify possible cyber threats.</p>
+    </section>
+
+    <section class="stats">
+      <div class="stat-card"><small>DETECTION ENGINE</small><strong>ACTIVE</strong><p>Pattern analysis enabled</p></div>
+      <div class="stat-card"><small>THREAT CATEGORIES</small><strong>05+</strong><p>Common attack indicators</p></div>
+      <div class="stat-card"><small>DATABASE</small><strong>NOT USED</strong><p>Runs locally with Python</p></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-heading">
+        <div><p class="eyebrow">THREAT SCANNER</p><h2>Analyze an activity</h2></div>
+        <span class="tag">DEMO SCANNER</span>
+      </div>
+      <form id="scanForm">
+        <label for="activity">Activity / System log</label>
+        <textarea id="activity" placeholder="Example: User entered a normal login request..." rows="4"></textarea>
+
+        <label for="url">URL or website input (optional)</label>
+        <input id="url" type="text" placeholder="Example: https://example.com">
+
+        <label for="attempts">Failed login attempts</label>
+        <input id="attempts" type="number" min="0" max="100000" value="0">
+
+        <button id="scanButton" type="submit"> <span>⌕</span> Analyze Security</button>
+      </form>
+      <p class="hint">Test safely with sample text. Do not enter real passwords, private data, or confidential logs.</p>
+    </section>
+
+    <section id="result" class="panel result hidden" aria-live="polite">
+      <div class="panel-heading"><div><p class="eyebrow">SCAN REPORT</p><h2>Analysis result</h2></div><span id="status" class="status">Pending</span></div>
+      <div class="score-row"><div><small>RISK SCORE</small><div class="score"><span id="score">0</span><small>/ 100</small></div></div><div class="meter"><div id="meterFill"></div></div></div>
+      <h3>Detected indicators</h3>
+      <div id="findings"></div>
+      <div class="recommendation"><strong>Security recommendation</strong><p id="recommendation"></p></div>
+      <p id="disclaimer" class="hint"></p>
+    </section>
+
+    <section class="samples">
+      <h2>Try a sample</h2>
+      <div class="sample-grid">
+        <button class="sample" data-kind="safe">Safe activity <span>Normal user login</span></button>
+        <button class="sample" data-kind="sql">SQL injection <span>Suspicious SQL pattern</span></button>
+        <button class="sample" data-kind="xss">XSS attempt <span>Script tag indicator</span></button>
+        <button class="sample" data-kind="brute">Brute force <span>8 failed login attempts</span></button>
+      </div>
+    </section>
+    <footer>AI-Based System Security Project · Educational demonstration</footer>
+  </main>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
